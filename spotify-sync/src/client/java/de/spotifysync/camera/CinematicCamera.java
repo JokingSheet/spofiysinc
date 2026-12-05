@@ -24,8 +24,6 @@ import java.util.Random;
  * Ein- und Ausstieg werden ueber 'blendIn' weich uebergeblendet.
  */
 public final class CinematicCamera {
-    public static final CinematicCamera INSTANCE = new CinematicCamera();
-
     private record Shot(String name, float radius, float height, float orbitSpeed, float radiusRate, float heightRate, float lookHeight) {}
 
     private static final Shot[] CALM = {
@@ -41,6 +39,9 @@ public final class CinematicCamera {
             new Shot("Schnelle Fahrt", 6f, 0.6f, 38f, 0f, 0.1f, 0.7f),
     };
     private static final Shot DRAMATIC = new Shot("Dramatischer Push-In", 10f, 1.0f, 46f, -2.0f, 0.1f, 0.9f);
+
+    // Muss NACH den statischen Shot-Listen stehen, sonst sind sie im Konstruktor noch null.
+    public static final CinematicCamera INSTANCE = new CinematicCamera();
 
     private final Random rnd = new Random();
     private boolean wantActive;
